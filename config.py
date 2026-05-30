@@ -11,18 +11,21 @@ ENV = os.getenv("ENV", "development")
 ANTHROPIC_API_KEY = os.getenv("ANTHROPIC_API_KEY")
 TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
 
+# Pipeline thresholds
+confidence_threshold = 0.7
+top_k_retrieval = 3
+
 # ENVIRONMENT
 Models = {
     "development": {"extraction": "claude-haiku-4-5", "reasoning": "claude-sonnet-4-5"}
 }
 # TASKS DEFAUTS TEMPERATURE
 TASKS_DEFAULT = {
-    "extraction": {"temperature": 0.2},
-    "max_tokens": 1000,
-    "reasoning": {"temperature": 0.7},
-    "max_tokens": 1000,
+    "extraction": {"temperature": 0.2,
+    "max_tokens": 1000},
+    "reasoning": {"temperature": 0.7,
+    "max_tokens": 1000}
 }
-
 
 class ModelParams(BaseModel):
     temperature: float = Field(
